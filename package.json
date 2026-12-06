@@ -1,0 +1,25 @@
+{
+  "name": "zk-medauth",
+  "version": "2.0.0",
+  "private": true,
+  "description": "An Epoch-Unlinkable Zero-Knowledge Authentication and Revocation Protocol for Healthcare-IoT Devices",
+  "scripts": {
+    "circuits:compile": "node scripts/build_circuits.js",
+    "circuits:setup": "node scripts/setup_zkp.js",
+    "circuits:all": "node scripts/build_circuits.js && node scripts/setup_zkp.js",
+    "contracts:compile": "npm --prefix contracts run compile",
+    "contracts:test": "npm --prefix contracts test",
+    "test:security": "node --test tests/security/attacks.test.js",
+    "test:integration": "node --test tests/integration/gateway.test.js",
+    "test:all": "npm run contracts:test && npm run test:security && npm run test:integration",
+    "benchmark": "node benchmarks/run_benchmarks.js && python benchmarks/analyze_benchmarks.py",
+    "gateway:start": "npm --prefix gateway start",
+    "device:sim": "node device/simulator.js"
+  },
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "ethers": "^6.13.5",
+    "snarkjs": "^0.7.5"
+  }
+}

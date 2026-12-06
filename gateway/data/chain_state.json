@@ -1,0 +1,37 @@
+{
+  "authRoot": "11408875809972143566492238805786630899343117731685070735235555138236832620766",
+  "activeRoot": "11408875809972143566492238805786630899343117731685070735235555138236832620766",
+  "firmwareRoot": "20981110382508627520731138587088262430479255199239310869847709553953937435980",
+  "authRootVersion": 1,
+  "activeRootVersion": 1,
+  "firmwareRootVersion": 1,
+  "epochDurationSeconds": 60,
+  "epochTolerance": 1,
+  "policies": {
+    "1": {
+      "allowed": true,
+      "maxRatePerEpoch": 10,
+      "requireFirmware": true
+    },
+    "2": {
+      "allowed": true,
+      "maxRatePerEpoch": 10,
+      "requireFirmware": true
+    },
+    "4": {
+      "allowed": true,
+      "maxRatePerEpoch": 5,
+      "requireFirmware": true
+    }
+  },
+  "history": [
+    {
+      "time": "2026-12-06T08:31:32.195Z",
+      "event": "SimulatorEnroll",
+      "actor": "local-authority",
+      "authRoot": "11408875809972143566492238805786630899343117731685070735235555138236832620766",
+      "activeRoot": "11408875809972143566492238805786630899343117731685070735235555138236832620766",
+      "firmwareRoot": "20981110382508627520731138587088262430479255199239310869847709553953937435980"
+    }
+  ]
+}

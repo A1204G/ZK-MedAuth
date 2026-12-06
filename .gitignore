@@ -1,0 +1,11 @@
+node_modules/
+.env
+circuits/build/
+!circuits/build/README.md
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+benchmarks/results/*.json
+benchmarks/results/*.csv
+benchmarks/results/*.png
+*.log

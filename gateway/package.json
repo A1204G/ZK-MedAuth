@@ -1,0 +1,21 @@
+{
+  "name": "zk-medauth-gateway",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ZK-MedAuth Groth16 Verifier Gateway, On-Chain Registry Adapter, and Encrypted Telemetry Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "verify": "node scripts/verify_proof.js"
+  },
+  "dependencies": {
+    "@serialport/parser-readline": "^12.0.0",
+    "circomlibjs": "^0.1.7",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2",
+    "mqtt": "^5.10.3",
+    "serialport": "^12.0.0",
+    "snarkjs": "^0.7.5"
+  }
+}

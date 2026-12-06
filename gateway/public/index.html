@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZK-MedAuth v2 | Groth16 Gateway Console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brandmark">ZK</div>
+    <div>
+      <h1>ZK-MedAuth v2</h1>
+      <p>Epoch-Unlinkable Groth16 Authentication &amp; Revocation Gateway</p>
+    </div>
+  </div>
+  <div class="topmeta"><span class="live-dot"></span><span id="updated">Connecting…</span></div>
+</header>
+<main>
+  <section class="welcome">
+    <div>
+      <div class="eyebrow">ZERO-KNOWLEDGE GATEWAY / LIVE TELEMETRY</div>
+      <h2>Authentication &amp; Registry Monitor</h2>
+      <p>Off-chain BN254 Groth16 verification anchored to on-chain Merkle roots (R_auth, R_active, R_fw).</p>
+    </div>
+    <button class="secondary" onclick="refresh()">↻ &nbsp; Refresh</button>
+  </section>
+
+  <section class="metrics">
+    <article class="metric"><div class="metric-head"><span>CHAIN REGISTRY</span></div><strong id="chainMode">—</strong><small id="rootVersions">No roots synced</small></article>
+    <article class="metric"><div class="metric-head"><span>LAST AUTH</span></div><strong id="authValue">NOT TESTED</strong><small id="authSub">Awaiting Groth16 proof</small></article>
+    <article class="metric"><div class="metric-head"><span>ANTI-REPLAY TAGS (T)</span></div><strong id="replayCount">0</strong><small>Persistent session tags</small></article>
+    <article class="metric"><div class="metric-head"><span>ESP32 P-256 COMPANION</span></div><strong id="serialValue">—</strong><small id="serialSub">Optional hardware relay</small></article>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <div class="panel-title"><div><div class="eyebrow">GROTH16 VERIFICATION</div><h3>Latest Proof Result</h3></div><span id="authBadge" class="badge neutral">NOT TESTED</span></div>
+      <div class="result-box" id="resultBox">
+        <div class="result-symbol" id="resultSymbol">?</div>
+        <div><strong id="resultHeadline">Waiting for Groth16 submission</strong><p id="resultMessage">Run the device simulator or test suite against this gateway.</p></div>
+      </div>
+      <div class="detail-grid">
+        <div><span>Verify Latency</span><b id="verifyMs">—</b></div>
+        <div><span>Epoch / Domain</span><b id="epochDomain">—</b></div>
+        <div><span>Rate Limit (P_e)</span><b id="rateInfo">—</b></div>
+        <div><span>Pseudonym P_e</span><b id="pseudoValue" class="mono">—</b></div>
+        <div><span>Session Tag T</span><b id="tagValue" class="mono">—</b></div>
+        <div><span>Action Mask</span><b id="actionValue">—</b></div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title"><div><div class="eyebrow">ON-CHAIN MERKLE ROOTS</div><h3>MedAuthRegistry State</h3></div><span class="chip" id="domainChip">Domain —</span></div>
+      <div class="detail-grid" style="grid-template-columns:1fr;">
+        <div><span>R_auth (Authorized Devices)</span><b id="rAuth" class="mono">—</b></div>
+        <div><span>R_active (Non-Revoked Devices)</span><b id="rActive" class="mono">—</b></div>
+        <div><span>R_fw (Approved Firmware)</span><b id="rFw" class="mono">—</b></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title"><div><div class="eyebrow">AUDIT TRAIL</div><h3>Gateway Event Log</h3></div><span class="chip">Latest 150 events</span></div>
+    <div class="table-wrap"><table><thead><tr><th>TIME</th><th>EVENT</th><th>DETAILS</th></tr></thead><tbody id="logRows"><tr><td colspan="3" class="empty">No events yet</td></tr></tbody></table></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

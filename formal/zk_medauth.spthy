@@ -1,0 +1,69 @@
+/*
+ * ZK-MedAuth Tamarin Prover Formal Theory
+ * Properties:
+ *   1. Secret_S_Secrecy: device secret s is never known to the adversary.
+ *   2. Injective_Session_Auth: gateway acceptance implies unique fresh device proof.
+ *   3. Replay_Resistance: identical session tag T cannot be accepted twice.
+ */
+theory ZKMedAuth
+begin
+
+builtins: hashing, diffie-hellman
+
+functions:
+    poseidon_leaf/4,
+    poseidon_pe/3,
+    poseidon_tag/4,
+    groth16_prove/6,
+    groth16_verify/7
+
+equations:
+    groth16_verify(
+        groth16_prove(s, leaf, R, e, d, n, a),
+        R, e, d, n, a,
+        poseidon_pe(s, e, d),
+        poseidon_tag(s, n, d, a)
+    ) = true
+
+// Rule 1: Device initialization
+rule Init_Device:
+    [ Fr(~s), Fr(~dt), Fr(~cap), Fr(~iss), In(R) ]
+  --[ DeviceInit(~s, poseidon_leaf(~s, ~dt, ~cap, ~iss), R) ]->
+    [ !DeviceCred(~s, poseidon_leaf(~s, ~dt, ~cap, ~iss), R) ]
+
+// Rule 2: Gateway issues fresh challenge nonce
+rule Gateway_Challenge:
+    [ Fr(~n), In(<e, d, a, R>) ]
+  --[ ChallengeIssued(~n, e, d, a, R) ]->
+    [ ChallengeState(~n, e, d, a, R), Out(<~n, e, d, a, R>) ]
+
+// Rule 3: Device computes Groth16 proof + P_e + T
+rule Device_Prove:
+    [ !DeviceCred(s, leaf, R), In(<n, e, d, a>) ]
+  --[ DeviceProved(poseidon_pe(s, e, d), poseidon_tag(s, n, d, a), e, d, n, a) ]->
+    [ Out(<groth16_prove(s, leaf, R, e, d, n, a), poseidon_pe(s, e, d), poseidon_tag(s, n, d, a)>) ]
+
+// Rule 4: Gateway verifies proof, consumes challenge, caches T
+rule Gateway_Verify:
+    let ok = groth16_verify(pi, R, e, d, n, a, pe, tag)
+    in
+    [ ChallengeState(n, e, d, a, R), In(<pi, pe, tag>) ]
+  --[ Eq(ok, true), GatewayAccepted(pe, tag, e, d, n, a), ConsumedTag(tag) ]->
+    [ !UsedTag(tag) ]
+
+restriction Equality:
+    "All x y #i. Eq(x, y) @ i ==> x = y"
+
+lemma Secret_S_Secrecy:
+    "All s leaf R #i. DeviceInit(s, leaf, R) @ i ==> not (Ex #j. K(s) @ j)"
+
+lemma Injective_Session_Auth:
+    "All pe tag e d n a #i.
+        GatewayAccepted(pe, tag, e, d, n, a) @ i
+        ==> (Ex #j. DeviceProved(pe, tag, e, d, n, a) @ j & j < i)"
+
+lemma Replay_Resistance:
+    "All tag #i #j.
+        ConsumedTag(tag) @ i & ConsumedTag(tag) @ j ==> #i = #j"
+
+end
